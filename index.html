@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="theme-color" content="#07070c" />
+  <title>WebMoto Arcade</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏍️</text></svg>" />
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <div id="hud">
+    <div class="tl glass"><div class="sm" id="mode">Time Trial</div><div class="big" id="time">00:00.00</div><div class="sm" id="lapl"></div></div>
+    <div class="tr glass" id="scorebox"><div class="sm" id="scorel">Score</div><div class="big" id="score">0</div></div>
+    <div class="br glass">
+      <div class="big"><span id="spd">0</span> <button id="unit" class="sm">km/h</button></div>
+      <div class="bar"><i id="rpm"></i></div>
+      <div class="sm" style="margin-top:8px">Nitro</div>
+      <div class="bar" id="boost"><i id="bi"></i></div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <div id="hint">WASD / arrows drive · Space drift · Shift or E nitro · R respawn · Esc menu · M mute</div>
+
+  <div id="menu">
+    <div class="head"><h1>Web<b>Moto</b> Arcade</h1><div class="sm">Pick a ride and a track</div></div>
+    <div class="mid">
+      <div class="tabs"><span class="sm">Vehicle</span><button class="tab" data-f="all">All</button><button class="tab" data-f="bike">Bikes</button><button class="tab" data-f="car">Cars</button></div>
+      <div class="row" id="vehicles"></div>
+      <div class="sm" style="margin-top:6px">Track</div>
+      <div class="row" id="tracks"></div>
+    </div>
+    <button id="play">PLAY</button>
+  </div>
+
+  <div id="touch">
+    <button data-k="left" class="t-l1">◀</button><button data-k="right" class="t-l2">▶</button>
+    <button data-k="gas" class="t-r1">GAS</button><button data-k="brk" class="t-r2">BRK</button>
+    <button data-k="drift" class="t-r3">DRIFT</button><button data-k="boost" class="t-r4">NITRO</button>
+    <button data-k="respawn" class="t-top">↺</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
