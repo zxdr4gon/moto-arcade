@@ -37,6 +37,16 @@ export const GAME_CONFIG = {
       id: 'bruiser_4x4', name: 'Bruiser 4x4', category: 'Pickup Truck', kind: 'car', model: 'pickup',
       mass: 2100, maxSpeed: 46, acc: 22, brake: 34, turn: 2.2, lean: -0.09, k: 210000, off: 0.9, grip: 10.5,
       wheelBase: 3.1, wheelR: 0.44, cam: [3.6, 9.8]
+    },
+    regera_x: {
+      id: 'regera_x', name: 'Aether R-One', category: 'Hypercar', kind: 'car', model: 'hypercar',
+      mass: 1390, maxSpeed: 68, acc: 31, brake: 48, turn: 3.0, lean: -0.055, k: 185000, off: 0.42, grip: 15,
+      wheelBase: 2.72, wheelR: 0.35, cam: [2.8, 9.0]
+    },
+    range_rover: {
+      id: 'range_rover', name: 'Regent SVX', category: 'Luxury SUV', kind: 'car', model: 'lux_suv',
+      mass: 2450, maxSpeed: 49, acc: 23, brake: 39, turn: 2.15, lean: -0.085, k: 235000, off: 0.92, grip: 11,
+      wheelBase: 2.95, wheelR: 0.46, cam: [3.8, 10.5]
     }
   },
   tracks: {
