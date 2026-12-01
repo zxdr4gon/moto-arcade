@@ -280,6 +280,26 @@ function makeCar(o, lights) {
   const tm = glowM(0xff1a1a, 1.2); tails.push(tm);
   mesh(body, new THREE.BoxGeometry(o.width - 0.5, 0.1, 0.06), tm, 0, o.tl[0], o.tl[1]);
   if (o.splitter) mesh(body, new THREE.BoxGeometry(o.width + 0.1, 0.04, 0.45), dark, 0, o.clear + 0.04, L2 - 0.05);
+  if (o.sideSkirt) {
+    for (const s of [-1, 1]) {
+      mesh(body, new THREE.BoxGeometry(0.12, 0.09, o.sideSkirt.length), dark, s * (o.width / 2 - 0.015), o.sideSkirt.y, o.sideSkirt.z);
+    }
+  }
+  if (o.diffuser) {
+    for (let i = -2; i <= 2; i++) mesh(body, new THREE.BoxGeometry(0.035, 0.12, 0.38), dark, i * 0.25, o.clear + 0.12, -L2 + 0.12);
+  }
+  if (o.hoodVent) {
+    for (const s of [-1, 1]) {
+      mesh(body, new THREE.BoxGeometry(0.22, 0.025, 0.42), dark, s * 0.48, 0.86, L2 - 0.82);
+      for (let i = 0; i < 3; i++) mesh(body, new THREE.BoxGeometry(0.018, 0.012, 0.32), met, s * 0.48 + (i - 1) * 0.055, 0.88, L2 - 0.82);
+    }
+  }
+  if (o.roofRails) {
+    for (const s of [-1, 1]) {
+      tube(body, V3(s * (o.cabW / 2 - 0.12), o.roofY + 0.06, o.roofZ - o.roofL / 2 + 0.12), V3(s * (o.cabW / 2 - 0.12), o.roofY + 0.06, o.roofZ + o.roofL / 2 - 0.12), 0.035, met);
+      for (const z of [-0.55, 0.45]) tube(body, V3(s * (o.cabW / 2 - 0.12), o.roofY + 0.02, o.roofZ + z), V3(s * (o.cabW / 2 - 0.12), o.roofY + 0.06, o.roofZ + z), 0.025, dark);
+    }
+  }
   if (o.wing) {
     for (const s of [-1, 1]) {
       mesh(body, new THREE.BoxGeometry(0.05, 0.32, 0.12), dark, s * 0.55, o.wing.y - 0.16, o.wing.z);
@@ -327,9 +347,25 @@ const PICKUP = {
   hl: [0.92, 2.55], tl: [0.95, -2.58], exh: [0.7, 0.45, -2.55], bullbar: true, bed: [-0.55, -2.55], lightbar: { y: 1.98, z: 0.3 }
 };
 
+const HYPERCAR = {
+  paint: 0x18a7a1, roofAcc: 0x101820, rim: 0x15191f, spokes: 10, length: 4.75, width: 1.98, wb: 2.72, wr: 0.35, ww: 0.31, clear: 0.17,
+  body: [[2.28, 0.34], [2.36, 0.52], [2.18, 0.7], [1.55, 0.78], [0.72, 0.82], [-0.42, 0.84], [-1.45, 0.8], [-2.2, 0.72], [-2.38, 0.55], [-2.2, 0.38], [-1.5, 0.29], [0.4, 0.28], [1.8, 0.3]],
+  cabin: [[1.15, 0.78], [0.72, 1.18], [0.05, 1.32], [-0.72, 1.24], [-1.35, 0.82], [-0.2, 0.76]], cabW: 1.62, roofY: 1.335, roofZ: -0.12, roofL: 0.92,
+  hl: [0.63, 2.28], tl: [0.69, -2.34], splitter: true, wing: { y: 1.08, z: -2.12 }, exh: [0.48, 0.34, -2.38],
+  sideSkirt: { y: 0.31, z: 0, length: 2.95, width: 0.16 }, diffuser: true, hoodVent: true
+};
+const LUX_SUV = {
+  paint: 0x263b35, roofAcc: 0x171c20, rim: 0x252a2e, spokes: 10, length: 4.95, width: 2.02, wb: 2.95, wr: 0.46, ww: 0.32, clear: 0.34,
+  body: [[2.38, 0.52], [2.48, 0.9], [2.32, 1.22], [1.72, 1.34], [0.92, 1.36], [-0.82, 1.34], [-1.72, 1.29], [-2.35, 1.12], [-2.46, 0.7], [-2.22, 0.49], [-0.9, 0.43], [1.7, 0.45]],
+  cabin: [[1.58, 1.32], [1.12, 1.92], [0.62, 2.02], [-1.18, 2.0], [-1.78, 1.42], [-0.2, 1.3]], cabW: 1.78, roofY: 2.035, roofZ: -0.28, roofL: 2.0,
+  hl: [0.98, 2.44], tl: [1.05, -2.42], exh: [0.64, 0.48, -2.43], bullbar: false,
+  sideSkirt: { y: 0.43, z: 0, length: 2.5, width: 0.14 }, roofRails: true
+};
+
 const DATA = {
   superbike: { make: makeBike, o: SPORT }, enduro: { make: makeBike, o: ENDURO }, hover: { make: makeHover, o: HOVER },
-  gt: { make: makeCar, o: GT }, rally: { make: makeCar, o: RALLY }, pickup: { make: makeCar, o: PICKUP }
+  gt: { make: makeCar, o: GT }, rally: { make: makeCar, o: RALLY }, pickup: { make: makeCar, o: PICKUP },
+  hypercar: { make: makeCar, o: HYPERCAR }, lux_suv: { make: makeCar, o: LUX_SUV }
 };
 
 /** opts: { paint?: hex override, lights?: bool (player vehicle only) } */
